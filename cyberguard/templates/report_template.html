@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberGuard Security Audit Report — {{client_company}}</title>
+<style>
+  /* ─── Reset & Base ─────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 14px; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+  @page { size: A4; margin: 15mm 12mm; }
+
+  /* ─── Cover Page ───────────────────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #162032 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover-logo { font-size: 2.2rem; font-weight: 800; color: #00d4ff; letter-spacing: -1px; }
+  .cover-logo span { color: #fff; }
+  .cover-tagline { color: #8ecae6; font-size: 0.85rem; margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; }
+  .cover-main { text-align: center; padding: 40px 0; }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.4);
+    color: #00d4ff;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .cover-company { font-size: 1.4rem; color: #8ecae6; margin: 10px 0 30px; }
+  .cover-score-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(0,212,255,0.3);
+    border-radius: 16px;
+    padding: 24px 48px;
+    margin: 20px 0;
+  }
+  .cover-score-label { font-size: 0.75rem; letter-spacing: 2px; color: #8ecae6; text-transform: uppercase; }
+  .cover-score-value { font-size: 4rem; font-weight: 900; line-height: 1; }
+  .cover-score-rating { font-size: 1rem; font-weight: 600; margin-top: 6px; }
+  .score-critical  { color: #ff4d6d; }
+  .score-high      { color: #ff9f43; }
+  .score-medium    { color: #ffd166; }
+  .score-low       { color: #06d6a0; }
+  .score-good      { color: #00d4ff; }
+  .cover-meta { display: flex; gap: 40px; justify-content: center; margin-top: 10px; }
+  .cover-meta-item { text-align: center; }
+  .cover-meta-item .label { font-size: 0.7rem; color: #8ecae6; letter-spacing: 1px; text-transform: uppercase; }
+  .cover-meta-item .value { font-size: 0.95rem; color: #fff; font-weight: 600; }
+  .cover-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+  .cover-footer-text { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .confidential { color: #ff4d6d; font-weight: 700; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ─── Page Layout ──────────────────────────────────────────────────── */
+  .page { background: #fff; max-width: 800px; margin: 20px auto; padding: 40px 48px; border-radius: 8px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); page-break-after: always; }
+  .page:last-child { page-break-after: avoid; }
+
+  /* ─── Section Headers ──────────────────────────────────────────────── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #e8edf5;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon { width: 32px; height: 32px; background: #0d1b2a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .section-title { font-size: 1.3rem; font-weight: 700; color: #0d1b2a; }
+  .section-subtitle { font-size: 0.8rem; color: #6b7a8d; margin-top: 2px; }
+
+  /* ─── Score Dashboard ──────────────────────────────────────────────── */
+  .score-dashboard { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 32px; }
+  .score-card {
+    background: linear-gradient(135deg, #0d1b2a, #1b263b);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    color: #fff;
+  }
+  .score-card .big-score { font-size: 3.5rem; font-weight: 900; line-height: 1; }
+  .score-card .score-out { font-size: 1rem; color: rgba(255,255,255,0.5); }
+  .score-card .score-name { font-size: 0.9rem; font-weight: 700; margin-top: 8px; }
+  .score-card .score-bar { background: rgba(255,255,255,0.15); border-radius: 10px; height: 8px; margin-top: 14px; overflow: hidden; }
+  .score-card .score-fill { height: 100%; border-radius: 10px; }
+  .findings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .finding-card {
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .finding-card .count { font-size: 2rem; font-weight: 800; }
+  .finding-card .sev-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+  .fc-critical { background: #fff0f3; color: #c9184a; }
+  .fc-high     { background: #fff4e5; color: #e76f00; }
+  .fc-medium   { background: #fffbe6; color: #d4a017; }
+  .fc-low      { background: #f0fff8; color: #0a7a57; }
+  .fc-info     { background: #f0f8ff; color: #2563eb; }
+
+  /* ─── Executive Summary ────────────────────────────────────────────── */
+  .exec-summary { background: #f8faff; border-left: 4px solid #0d1b2a; padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 24px; }
+  .exec-summary p { color: #374151; margin-bottom: 8px; }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  /* ─── Findings Table ───────────────────────────────────────────────── */
+  .findings-section { margin-bottom: 32px; }
+  .findings-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .severity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-critical { background: #fff0f3; color: #c9184a; border: 1px solid #ffc2cf; }
+  .badge-high     { background: #fff4e5; color: #e76f00; border: 1px solid #ffd9a0; }
+  .badge-medium   { background: #fffbe6; color: #d4a017; border: 1px solid #ffeaa0; }
+  .badge-low      { background: #f0fff8; color: #0a7a57; border: 1px solid #b7f0d9; }
+  .badge-info     { background: #f0f8ff; color: #2563eb; border: 1px solid #bfdbfe; }
+  .finding-item {
+    border: 1px solid #e8edf5;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .finding-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #fafbfc;
+    border-bottom: 1px solid #e8edf5;
+  }
+  .finding-title { font-weight: 700; font-size: 0.9rem; color: #0d1b2a; }
+  .finding-body { padding: 14px 16px; }
+  .finding-body .desc { color: #4b5563; font-size: 0.85rem; margin-bottom: 10px; }
+  .finding-body .rec { background: #f0fff8; border-left: 3px solid #06d6a0; padding: 8px 12px; border-radius: 0 6px 6px 0; }
+  .finding-body .rec .rec-label { font-size: 0.7rem; font-weight: 700; color: #0a7a57; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .finding-body .rec p { font-size: 0.82rem; color: #374151; }
+  .finding-source { font-size: 0.7rem; color: #9ca3af; background: #f3f4f6; padding: 2px 8px; border-radius: 4px; }
+
+  /* ─── Diff / Changes ────────────────────────────────────────────────── */
+  .diff-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .diff-card { border-radius: 10px; padding: 20px; }
+  .diff-new      { background: #fff0f3; border: 1px solid #ffc2cf; }
+  .diff-resolved { background: #f0fff8; border: 1px solid #b7f0d9; }
+  .diff-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
+  .diff-new h4      { color: #c9184a; }
+  .diff-resolved h4 { color: #0a7a57; }
+  .diff-item { font-size: 0.8rem; color: #374151; padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .diff-item:last-child { border-bottom: none; }
+  .diff-empty { font-size: 0.8rem; color: #9ca3af; font-style: italic; }
+
+  /* ─── Score Delta ──────────────────────────────────────────────────── */
+  .score-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  .delta-pos { background: #f0fff8; color: #0a7a57; }
+  .delta-neg { background: #fff0f3; color: #c9184a; }
+  .delta-neu { background: #f3f4f6; color: #6b7a8d; }
+
+  /* ─── Remediation Table ─────────────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th { background: #0d1b2a; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; letter-spacing: 0.5px; }
+  td { padding: 9px 14px; border-bottom: 1px solid #e8edf5; color: #374151; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafc; }
+
+  /* ─── Footer ────────────────────────────────────────────────────────── */
+  .report-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid #e8edf5; font-size: 0.75rem; color: #9ca3af; }
+  .page-num { color: #6b7a8d; }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║           COVER PAGE                 ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div class="cover">
+  <div>
+    <div class="cover-logo">Cyber<span>Guard</span></div>
+    <div class="cover-tagline">Security Audit Platform</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-badge">Confidential Security Report</div>
+    <h1>Cybersecurity<br>Audit Report</h1>
+    <div class="cover-company">{{client_company}}</div>
+
+    <div class="cover-score-box">
+      <div class="cover-score-label">Cyber Hygiene Score</div>
+      <div class="cover-score-value {{score_color_class}}">{{score}}</div>
+      <div class="cover-score-rating {{score_color_class}}">{{score_label}} {{score_icon}}</div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Prepared For</div>
+        <div class="value">{{contact_name}}</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Scan Date</div>
+        <div class="value">{{scan_date}}</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Targets Scanned</div>
+        <div class="value">{{targets_count}}</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Total Findings</div>
+        <div class="value">{{total_findings}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-text">{{footer_text}}</div>
+    <div class="confidential">⚠ Confidential</div>
+    <div class="cover-footer-text">{{company_name}}</div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║        EXECUTIVE SUMMARY             ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <div class="section-title">Executive Summary</div>
+      <div class="section-subtitle">High-level overview of security posture</div>
+    </div>
+  </div>
+
+  <!-- Score Dashboard -->
+  <div class="score-dashboard">
+    <div class="score-card">
+      <div class="score-card-label" style="font-size:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">HYGIENE SCORE</div>
+      <div class="big-score {{score_color_class}}">{{score}}</div>
+      <div class="score-out">/100</div>
+      <div class="score-name {{score_color_class}}">{{score_label}} {{score_icon}}</div>
+      <div class="score-bar"><div class="score-fill {{score_color_class}}" style="width:{{score}}%;background:currentColor;"></div></div>
+    </div>
+    <div class="findings-grid">
+      <div class="finding-card fc-critical">
+        <div class="count">{{count_critical}}</div>
+        <div class="sev-label">Critical</div>
+      </div>
+      <div class="finding-card fc-high">
+        <div class="count">{{count_high}}</div>
+        <div class="sev-label">High</div>
+      </div>
+      <div class="finding-card fc-medium">
+        <div class="count">{{count_medium}}</div>
+        <div class="sev-label">Medium</div>
+      </div>
+      <div class="finding-card fc-low">
+        <div class="count">{{count_low}}</div>
+        <div class="sev-label">Low</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exec Summary Text -->
+  <div class="exec-summary">
+    {{exec_summary_html}}
+  </div>
+
+  <!-- Scan vs Previous -->
+  {{diff_section_html}}
+
+  <!-- Targets -->
+  <div style="margin-top:20px;">
+    <strong style="font-size:0.85rem;color:#374151;">Targets Scanned:</strong>
+    <span style="font-size:0.85rem;color:#6b7a8d;"> {{targets_list}}</span>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║         FINDINGS DETAIL              ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-icon">🔍</div>
+    <div>
+      <div class="section-title">Findings Detail</div>
+      <div class="section-subtitle">All findings sorted by severity</div>
+    </div>
+  </div>
+
+  {{findings_html}}
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║       REMEDIATION ROADMAP            ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-icon">🛠</div>
+    <div>
+      <div class="section-title">Remediation Roadmap</div>
+      <div class="section-subtitle">Prioritized action plan</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">#</th>
+        <th style="width:30%">Finding</th>
+        <th style="width:12%">Severity</th>
+        <th style="width:13%">Timeline</th>
+        <th>Recommended Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{remediation_rows_html}}
+    </tbody>
+  </table>
+
+  <div style="margin-top:28px;padding:16px;background:#f0f8ff;border-radius:8px;font-size:0.82rem;color:#374151;">
+    <strong style="color:#2563eb;">📋 General Recommendations:</strong>
+    <ul style="margin-top:8px;padding-left:18px;line-height:1.8;">
+      <li>Establish a vulnerability management process with regular scans.</li>
+      <li>Implement a patch management policy: Critical ≤ 7 days, High ≤ 30 days.</li>
+      <li>Deploy a Web Application Firewall (WAF) for public-facing services.</li>
+      <li>Enable centralized logging (SIEM) and configure alerting for anomalies.</li>
+      <li>Enforce multi-factor authentication on all administrative interfaces.</li>
+      <li>Conduct employee security awareness training annually.</li>
+    </ul>
+  </div>
+
+  <!-- Report Footer -->
+  <div class="report-footer">
+    <div>{{company_name}} | {{scan_date}}</div>
+    <div class="confidential">CONFIDENTIAL</div>
+    <div class="page-num">Page 3 of 3</div>
+  </div>
+</div>
+
+</body>
+</html>

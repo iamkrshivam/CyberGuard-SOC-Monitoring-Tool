@@ -1,0 +1,21 @@
+# ============================================================
+# CyberGuard Framework — Python Dependencies
+# Install: pip install -r requirements.txt --break-system-packages
+# ============================================================
+
+# ── Core (required) ───────────────────────────────────────────
+python-nmap>=0.7.1          # Nmap wrapper
+weasyprint>=60.0            # HTML → PDF (best quality)
+
+# ── Optional / Enhanced ───────────────────────────────────────
+pdfkit>=1.0.0               # HTML → PDF via wkhtmltopdf (fallback)
+reportlab>=4.0.0            # PDF stub generation fallback
+
+# ── Google Sheets (optional) ──────────────────────────────────
+gspread>=5.12.0             # Google Sheets API client
+google-auth>=2.23.0         # Google authentication
+google-auth-oauthlib>=1.0.0
+
+# ── Development / Testing ─────────────────────────────────────
+# pytest>=7.4.0
+# pytest-cov>=4.1.0

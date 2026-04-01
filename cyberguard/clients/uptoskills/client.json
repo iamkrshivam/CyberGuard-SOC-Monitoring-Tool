@@ -1,0 +1,20 @@
+{
+  "name": "uptoskills",
+  "meta": {
+    "company": "uptoskills",
+    "contact_email": "skgp11808@gmail.com",
+    "contact_name": "shivam",
+    "contact_phone": "+91 8102092859",
+    "targets": [
+      "185.131.53.20"
+    ],
+    "tier": "basic",
+    "payment_status": "active",
+    "notes": "",
+    "score": null,
+    "last_scan": null,
+    "scan_count": 0,
+    "created_at": "2026-03-03T13:32:56.299940",
+    "updated_at": "2026-03-03T13:32:56.300015"
+  }
+}

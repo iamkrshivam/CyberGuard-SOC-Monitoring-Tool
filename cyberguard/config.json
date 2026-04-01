@@ -1,0 +1,60 @@
+{
+  "framework": {
+    "name": "CyberGuard Audit Framework",
+    "version": "1.0.0",
+    "author": "CyberGuard Security",
+    "base_dir": ".",
+    "clients_dir": "clients",
+    "reports_dir": "reports",
+    "scans_dir": "scans",
+    "logs_dir": "logs",
+    "templates_dir": "templates"
+  },
+  "scoring": {
+    "critical_weight": 25,
+    "high_weight": 15,
+    "medium_weight": 8,
+    "low_weight": 3,
+    "info_weight": 0,
+    "base_score": 100
+  },
+  "severity_thresholds": {
+    "critical": [0, 40],
+    "high": [41, 60],
+    "medium": [61, 75],
+    "low": [76, 90],
+    "good": [91, 100]
+  },
+  "nmap": {
+    "default_arguments": "-sV -sC -O --open -T4",
+    "top_ports": 1000,
+    "timeout": 300
+  },
+  "ssl": {
+    "timeout": 10,
+    "warn_days_before_expiry": 30,
+    "critical_days_before_expiry": 7
+  },
+  "notifications": {
+    "send_on_severities": ["CRITICAL", "HIGH"],
+    "email_enabled": true,
+    "whatsapp_enabled": false
+  },
+  "report": {
+    "company_name": "CyberGuard Security",
+    "company_logo": "templates/logo.png",
+    "footer_text": "Confidential - For Authorized Recipients Only"
+  },
+  "demo_client": {
+    "name": "demo_client",
+    "company": "ACME Corporation",
+    "contact_email": "security@acme.com",
+    "contact_name": "John Smith",
+    "targets": ["scanme.nmap.org"],
+    "payment_status": "active",
+    "tier": "professional",
+    "last_scan": null,
+    "score": null,
+    "created_at": "2025-01-01T00:00:00"
+  }
+}
